@@ -69,16 +69,25 @@ ul ul :global(.table-of-contents__link--active::before) {
   margin-right: initial;
 }
 
+/* 宽屏下正文容器不限宽，让右侧目录贴齐浏览器右边 */
+@media (min-width: 997px) {
+  .doc :global(.container) {
+    max-width: none;
+  }
+}
+
 .doc__sidebar {
   position: relative;
   width: 350px;
   margin-top: calc(-1 * var(--ifm-navbar-height));
   margin-right: 1rem;
   box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .doc__main {
-  flex: 0 1 var(--ifm-container-width);
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 @media (max-width: 996px) {

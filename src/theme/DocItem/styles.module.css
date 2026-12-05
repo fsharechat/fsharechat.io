@@ -8,17 +8,22 @@
   padding: 0 0.5rem;
 }
 
+/* 宽屏：正文撑满侧边栏与目录之间的空间，右侧目录贴齐浏览器右边 */
 @media only screen and (min-width: 997px) {
-  .docItemCol {
-    max-width: 75% !important;
-  }
-}
-
-@media (min-width: 997px) and (max-width: 1320px) {
   .docItemWrapper {
-    max-width: calc(
-      var(--ifm-container-width) - 300px - var(--ifm-spacing-horizontal) * 2
-    );
+    max-width: none;
+    width: 100%;
+  }
+
+  .docItemWrapper .docItemCol {
+    flex: 1 1 0;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .docItemWrapper .docItemToc {
+    flex: 0 0 280px;
+    max-width: 280px;
   }
 }
 

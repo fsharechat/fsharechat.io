@@ -179,7 +179,7 @@ const DocItem = ({ content: DocContent }: Props) => {
             </div>
           </div>
           {!hideTableOfContents && DocContent.rightToc && (
-            <div className="col col--3">
+            <div className={clsx("col", styles.docItemToc)}>
               <TableOfContents headings={DocContent.rightToc} />
             </div>
           )}
